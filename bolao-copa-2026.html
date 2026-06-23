@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>⚽ Bolão Copa 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold:       #F5C842;
+    --gold-dim:   #C49A1A;
+    --green:      #1A6B3C;
+    --green-light:#25A05A;
+    --turf:       #0D3B22;
+    --turf-deep:  #071A0F;
+    --white:      #F7F9F2;
+    --grey:       #8A9B8E;
+    --red:        #D94F3D;
+    --blue-dark:  #1A2E4A;
+    --card-bg:    rgba(255,255,255,0.04);
+    --card-border:rgba(245,200,66,0.15);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--turf-deep);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── FIELD BACKGROUND ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 60px,
+        rgba(255,255,255,0.015) 60px,
+        rgba(255,255,255,0.015) 61px
+      ),
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(26,107,60,0.3) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: relative; z-index: 10;
+    padding: 32px 24px 0;
+    text-align: center;
+  }
+  .trophy-wrap {
+    font-size: 64px;
+    line-height: 1;
+    filter: drop-shadow(0 0 24px rgba(245,200,66,0.6));
+    animation: float 3s ease-in-out infinite;
+    display: inline-block;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+  .brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 10vw, 96px);
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, var(--gold) 0%, #fff 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 0.9;
+    text-shadow: none;
+  }
+  .brand-sub {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(18px, 4vw, 28px);
+    letter-spacing: 8px;
+    color: var(--gold-dim);
+    margin-top: 4px;
+  }
+
+  /* ─── NAV TABS ─── */
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    padding: 28px 16px 0;
+    position: relative; z-index: 10;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    color: var(--grey);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab:hover { border-color: var(--gold); color: var(--gold); }
+  .tab.active {
+    background: var(--gold);
+    color: var(--turf-deep);
+    border-color: var(--gold);
+  }
+
+  /* ─── MAIN CONTENT ─── */
+  main {
+    position: relative; z-index: 5;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 16px 80px;
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(8px);
+  }
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ─── FORM ELEMENTS ─── */
+  input, select {
+    width: 100%;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    color: var(--white);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  input:focus, select:focus { border-color: var(--gold); }
+  input::placeholder { color: var(--grey); }
+  select option { background: var(--turf); }
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 6px;
+  }
+  .field { margin-bottom: 14px; }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    padding: 11px 24px;
+    border-radius: 8px;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--turf-deep);
+  }
+  .btn-gold:hover { background: #ffd700; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--card-border);
+    color: var(--white);
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-red {
+    background: var(--red);
+    color: white;
+  }
+  .btn-green {
+    background: var(--green-light);
+    color: white;
+  }
+  .btn-sm { padding: 6px 14px; font-size: 11px; }
+
+  /* ─── SCORE INPUT ─── */
+  .score-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .score-input-wrap input {
+    width: 56px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 8px;
+  }
+  .score-vs {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--gold);
+    min-width: 32px;
+    text-align: center;
+  }
+  .team-name {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    text-align: center;
+  }
+  .team-flag { font-size: 22px; }
+
+  /* ─── MATCH CARD ─── */
+  .match-card {
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: var(--card-bg);
+  }
+  .match-header {
+    font-size: 11px;
+    color: var(--grey);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .match-teams {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+  .team-left { text-align: right; }
+  .team-right { text-align: left; }
+
+  /* ─── RANKING TABLE ─── */
+  .ranking-table { width: 100%; border-collapse: collapse; }
+  .ranking-table th {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--grey);
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .ranking-table td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 14px;
+  }
+  .rank-pos {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    width: 44px;
+    text-align: center;
+  }
+  .rank-1 { color: var(--gold); }
+  .rank-2 { color: #C0C0C0; }
+  .rank-3 { color: #CD7F32; }
+  .rank-name { font-weight: 600; }
+  .rank-pts {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    text-align: right;
+  }
+  .rank-detail {
+    font-size: 11px;
+    color: var(--grey);
+  }
+  .leader-row td { background: rgba(245,200,66,0.05); }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .badge-exact { background: rgba(37,160,90,0.25); color: var(--green-light); }
+  .badge-result { background: rgba(245,200,66,0.15); color: var(--gold); }
+  .badge-miss { background: rgba(217,79,61,0.15); color: var(--red); }
+
+  /* ─── POINTS LEGEND ─── */
+  .points-legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .points-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  /* ─── STATUS / TOAST ─── */
+  #toast {
+    position: fixed;
+    bottom: 32px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--green-light);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    z-index: 1000;
+    transition: transform 0.3s;
+    white-space: nowrap;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+  #toast.error { background: var(--red); }
+
+  /* ─── API STATUS ─── */
+  .api-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--grey);
+    margin-bottom: 16px;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--grey);
+  }
+  .dot.ok { background: var(--green-light); }
+  .dot.loading { background: var(--gold); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* ─── PARTICIPANT LIST ─── */
+  .participant-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    margin: 4px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .chip-remove {
+    cursor: pointer;
+    color: var(--grey);
+    font-size: 16px;
+    line-height: 1;
+  }
+  .chip-remove:hover { color: var(--red); }
+
+  /* ─── GRID ─── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* ─── GUESS DETAIL TABLE ─── */
+  .guess-detail {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .guess-detail th {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--grey);
+    padding: 6px 8px;
+    text-align: center;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .guess-detail td {
+    padding: 8px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+
+  /* ─── STEP INDICATOR ─── */
+  .steps {
+    display: flex;
+    gap: 0;
+    margin-bottom: 24px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+  }
+  .step {
+    flex: 1;
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--grey);
+    background: var(--card-bg);
+    cursor: pointer;
+    transition: all 0.2s;
+    border-right: 1px solid var(--card-border);
+  }
+  .step:last-child { border-right: none; }
+  .step.active { background: var(--gold); color: var(--turf-deep); }
+  .step.done { color: var(--green-light); }
+
+  /* ─── COLLAPSIBLE ─── */
+  .collapsible-header {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+  .collapsible-body { display: none; margin-top: 14px; }
+  .collapsible-body.open { display: block; }
+  .chevron { transition: transform 0.2s; display: inline-block; }
+  .chevron.open { transform: rotate(180deg); }
+
+  /* ─── HERO STATS ─── */
+  .hero-stats {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .stat-box {
+    flex: 1;
+    min-width: 120px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-top: 4px;
+  }
+
+  /* ─── SEPARATOR ─── */
+  .sep {
+    height: 1px;
+    background: var(--card-border);
+    margin: 20px 0;
+  }
+
+  /* ─── SELECT PARTICIPANT ─── */
+  .participant-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .p-btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    color: var(--white);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .p-btn.active {
+    background: var(--gold);
+    color: var(--turf-deep);
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+  .p-btn:hover:not(.active) { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-wrap {
+    background: rgba(255,255,255,0.08);
+    border-radius: 4px;
+    height: 6px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green-light), var(--gold));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+  }
+
+  /* ─── ADMIN RESULT ROW ─── */
+  .result-row {
+    display: grid;
+    grid-template-columns: 1fr auto 56px auto auto 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .result-row:last-child { border-bottom: none; }
+  .result-team { font-size: 13px; font-weight: 600; }
+  .result-team.right { text-align: right; }
+  .result-score-in {
+    width: 52px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 6px 4px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    color: var(--white);
+    outline: none;
+  }
+  .result-score-in:focus { border-color: var(--gold); }
+  .result-vs { color: var(--gold); font-family: 'Bebas Neue'; font-size: 16px; }
+
+  /* ─── CONFIRMED RESULT ─── */
+  .confirmed-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    padding: 0 8px;
+  }
+
+  /* ─── FLAG EMOJI fallback ─── */
+  .flag { font-size: 20px; }
+
+  /* ─── LOADING SPINNER ─── */
+  .spinner {
+    display: inline-block;
+    width: 16px; height: 16px;
+    border: 2px solid rgba(245,200,66,0.3);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    vertical-align: middle;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ─── EMPTY STATE ─── */
+  .empty {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--grey);
+  }
+  .empty-icon { font-size: 48px; margin-bottom: 12px; }
+  .empty-text { font-size: 15px; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 3px; }
+
+  /* ─── TROPHY PODIUM ─── */
+  .podium {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 auto 32px;
+    max-width: 500px;
+  }
+  .podium-place {
+    flex: 1;
+    text-align: center;
+    border-radius: 8px 8px 0 0;
+  }
+  .podium-name {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .podium-pts {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .podium-block {
+    border-radius: 6px 6px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+  }
+  .p1 .podium-block { background: linear-gradient(135deg,#b8860b,#ffd700); color: var(--turf-deep); height: 90px; }
+  .p2 .podium-block { background: linear-gradient(135deg,#808080,#c0c0c0); color: var(--turf-deep); height: 65px; }
+  .p3 .podium-block { background: linear-gradient(135deg,#8B4513,#CD7F32); color: var(--turf-deep); height: 50px; }
+
+  .match-group-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    padding: 16px 0 6px;
+  }
+</style>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<header>
+  <div class="trophy-wrap">🏆</div>
+  <div class="brand">BOLÃO</div>
+  <div class="brand-sub">Copa do Mundo · 2026</div>
+</header>
+
+<nav id="nav">
+  <button class="tab active" data-tab="ranking">🏅 Ranking</button>
+  <button class="tab" data-tab="palpites">⚽ Palpites</button>
+  <button class="tab" data-tab="resultados">📋 Resultados</button>
+  <button class="tab" data-tab="jogos">📅 Jogos</button>
+  <button class="tab" data-tab="participantes">👥 Participantes</button>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════ RANKING ═══════════════════════ -->
+<section class="section active" id="tab-ranking">
+  <div id="podium-area"></div>
+  <div class="hero-stats" id="hero-stats"></div>
+  <div class="card">
+    <div class="card-title">🏅 Classificação Geral</div>
+    <div id="ranking-table-wrap">
+      <div class="empty">
+        <div class="empty-icon">⚽</div>
+        <div class="empty-text">Cadastre participantes e palpites para ver o ranking!</div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="card-title">📊 Sistema de Pontuação</div>
+    <div class="points-legend">
+      <div class="points-item"><span class="badge badge-exact">Placar Exato</span> <strong>3 pts</strong></div>
+      <div class="points-item"><span class="badge badge-result">Resultado Certo</span> <strong>1 pt</strong></div>
+      <div class="points-item"><span class="badge badge-miss">Errou</span> <strong>0 pts</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ PALPITES ═══════════════════════ -->
+<section class="section" id="tab-palpites">
+  <div class="card">
+    <div class="card-title">⚽ Registrar Palpites</div>
+    <div class="field">
+      <label>Participante</label>
+      <div class="participant-selector" id="palpite-participant-selector">
+        <div class="empty" style="padding:16px;width:100%">
+          <div class="empty-text" style="font-size:13px">Nenhum participante. Vá em 👥 Participantes primeiro.</div>
+        </div>
+      </div>
+    </div>
+    <div id="palpite-matches-wrap">
+      <div class="empty">
+        <div class="empty-icon">📅</div>
+        <div class="empty-text">Selecione um participante acima para lançar palpites.</div>
+      </div>
+    </div>
+    <div id="palpite-save-wrap" style="display:none; margin-top:16px;">
+      <button class="btn btn-gold" onclick="savePalpites()">💾 Salvar Palpites</button>
+      <span id="palpite-progress-label" style="font-size:12px;color:var(--grey);margin-left:12px;"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ RESULTADOS (ADMIN) ═══════════════════════ -->
+<section class="section" id="tab-resultados">
+  <div class="card">
+    <div class="card-title">📋 Lançar Resultados</div>
+
+    <div class="api-status" id="api-status">
+      <div class="dot loading" id="api-dot"></div>
+      <span id="api-text">Verificando API de resultados...</span>
+      <button class="btn btn-outline btn-sm" onclick="fetchAPIResults()" style="margin-left:auto">🔄 Buscar da API</button>
+    </div>
+
+    <div id="results-matches-wrap">
+      <div class="empty"><div class="empty-icon">⏳</div><div class="empty-text">Carregando jogos...</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ JOGOS ═══════════════════════ -->
+<section class="section" id="tab-jogos">
+  <div class="card">
+    <div class="card-title">📅 Calendário da Copa 2026</div>
+    <div class="api-status">
+      <div class="dot" id="jogos-dot" style="background:var(--green-light)"></div>
+      <span>Jogos da Copa do Mundo 2026</span>
+      <button class="btn btn-outline btn-sm" onclick="refreshMatches()" style="margin-left:auto">🔄 Atualizar</button>
+    </div>
+    <div id="jogos-list">
+      <div class="empty"><div class="empty-icon">⏳</div><div class="empty-text">Carregando...</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ PARTICIPANTES ═══════════════════════ -->
+<section class="section" id="tab-participantes">
+  <div class="card">
+    <div class="card-title">👥 Participantes</div>
+    <div class="grid-2">
+      <div>
+        <div class="field">
+          <label>Nome</label>
+          <input type="text" id="new-participant-name" placeholder="Ex: João Silva" maxlength="30"/>
+        </div>
+        <button class="btn btn-gold" onclick="addParticipant()">➕ Adicionar</button>
+      </div>
+      <div>
+        <label style="margin-bottom:8px;display:block">Participantes cadastrados</label>
+        <div id="participant-chips">
+          <div class="empty" style="padding:12px;text-align:left;font-size:13px;color:var(--grey)">Nenhum ainda.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-title">📊 Resumo de Palpites</div>
+    <div id="palpites-summary">
+      <div class="empty" style="padding:16px">
+        <div class="empty-text">Nenhum palpite lançado ainda.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;border-color:rgba(217,79,61,0.2)">
+    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+      <div class="card-title" style="margin:0">⚠️ Zona de Perigo</div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="collapsible-body">
+      <div style="font-size:13px;color:var(--grey);margin-bottom:16px">
+        Apaga todos os dados. Útil para recomeçar o bolão.
+      </div>
+      <button class="btn btn-red" onclick="resetAll()">🗑️ Apagar Tudo</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+// ═══════════════════════════════════════════════════
+// DATA LAYER — localStorage
+// ═══════════════════════════════════════════════════
+const DB_KEY = 'bolao2026_v1';
+
+function loadDB() {
+  try {
+    return JSON.parse(localStorage.getItem(DB_KEY)) || defaultDB();
+  } catch(e) { return defaultDB(); }
+}
+function saveDB(db) {
+  localStorage.setItem(DB_KEY, JSON.stringify(db));
+}
+function defaultDB() {
+  return { participants: [], palpites: {}, results: {}, matches: [] };
+}
+
+let db = loadDB();
+
+// ═══════════════════════════════════════════════════
+// MATCHES — Copa 2026 (fase de grupos + estrutura knockout)
+// ═══════════════════════════════════════════════════
+const MATCHES_STATIC = [
+  // GROUP STAGE — já com alguns jogos que começaram em Jun/2026
+  {id:'g01',round:'Fase de Grupos',group:'Grupo A',date:'2026-06-11',home:'México',away:'África do Sul',homeFlag:'🇲🇽',awayFlag:'🇿🇦'},
+  {id:'g02',round:'Fase de Grupos',group:'Grupo A',date:'2026-06-11',home:'Coreia do Sul',away:'República Checa',homeFlag:'🇰🇷',awayFlag:'🇨🇿'},
+  {id:'g03',round:'Fase de Grupos',group:'Grupo A',date:'2026-06-15',home:'México',away:'Coreia do Sul',homeFlag:'🇲🇽',awayFlag:'🇰🇷'},
+  {id:'g04',round:'Fase de Grupos',group:'Grupo A',date:'2026-06-15',home:'República Checa',away:'África do Sul',homeFlag:'🇨🇿',awayFlag:'🇿🇦'},
+  {id:'g05',round:'Fase de Grupos',group:'Grupo A',date:'2026-06-19',home:'México',away:'República Checa',homeFlag:'🇲🇽',awayFlag:'🇨🇿'},
+  {id:'g06',round:'Fase de Grupos',group:'Grupo A',date:'2026-06-19',home:'África do Sul',away:'Coreia do Sul',homeFlag:'🇿🇦',awayFlag:'🇰🇷'},
+
+  {id:'g07',round:'Fase de Grupos',group:'Grupo B',date:'2026-06-12',home:'Espanha',away:'Marrocos',homeFlag:'🇪🇸',awayFlag:'🇲🇦'},
+  {id:'g08',round:'Fase de Grupos',group:'Grupo B',date:'2026-06-12',home:'Brasil',away:'Croácia',homeFlag:'🇧🇷',awayFlag:'🇭🇷'},
+  {id:'g09',round:'Fase de Grupos',group:'Grupo B',date:'2026-06-16',home:'Brasil',away:'Espanha',homeFlag:'🇧🇷',awayFlag:'🇪🇸'},
+  {id:'g10',round:'Fase de Grupos',group:'Grupo B',date:'2026-06-16',home:'Croácia',away:'Marrocos',homeFlag:'🇭🇷',awayFlag:'🇲🇦'},
+  {id:'g11',round:'Fase de Grupos',group:'Grupo B',date:'2026-06-20',home:'Brasil',away:'Marrocos',homeFlag:'🇧🇷',awayFlag:'🇲🇦'},
+  {id:'g12',round:'Fase de Grupos',group:'Grupo B',date:'2026-06-20',home:'Croácia',away:'Espanha',homeFlag:'🇭🇷',awayFlag:'🇪🇸'},
+
+  {id:'g13',round:'Fase de Grupos',group:'Grupo C',date:'2026-06-12',home:'Argentina',away:'Peru',homeFlag:'🇦🇷',awayFlag:'🇵🇪'},
+  {id:'g14',round:'Fase de Grupos',group:'Grupo C',date:'2026-06-12',home:'Alemanha',away:'Equador',homeFlag:'🇩🇪',awayFlag:'🇪🇨'},
+  {id:'g15',round:'Fase de Grupos',group:'Grupo C',date:'2026-06-16',home:'Argentina',away:'Alemanha',homeFlag:'🇦🇷',awayFlag:'🇩🇪'},
+  {id:'g16',round:'Fase de Grupos',group:'Grupo C',date:'2026-06-16',home:'Peru',away:'Equador',homeFlag:'🇵🇪',awayFlag:'🇪🇨'},
+  {id:'g17',round:'Fase de Grupos',group:'Grupo C',date:'2026-06-20',home:'Argentina',away:'Equador',homeFlag:'🇦🇷',awayFlag:'🇪🇨'},
+  {id:'g18',round:'Fase de Grupos',group:'Grupo C',date:'2026-06-20',home:'Peru',away:'Alemanha',homeFlag:'🇵🇪',awayFlag:'🇩🇪'},
+
+  {id:'g19',round:'Fase de Grupos',group:'Grupo D',date:'2026-06-13',home:'França',away:'Polônia',homeFlag:'🇫🇷',awayFlag:'🇵🇱'},
+  {id:'g20',round:'Fase de Grupos',group:'Grupo D',date:'2026-06-13',home:'Inglaterra',away:'Sérvia',homeFlag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',awayFlag:'🇷🇸'},
+  {id:'g21',round:'Fase de Grupos',group:'Grupo D',date:'2026-06-17',home:'França',away:'Inglaterra',homeFlag:'🇫🇷',awayFlag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿'},
+  {id:'g22',round:'Fase de Grupos',group:'Grupo D',date:'2026-06-17',home:'Polônia',away:'Sérvia',homeFlag:'🇵🇱',awayFlag:'🇷🇸'},
+  {id:'g23',round:'Fase de Grupos',group:'Grupo D',date:'2026-06-21',home:'França',away:'Sérvia',homeFlag:'🇫🇷',awayFlag:'🇷🇸'},
+  {id:'g24',round:'Fase de Grupos',group:'Grupo D',date:'2026-06-21',home:'Polônia',away:'Inglaterra',homeFlag:'🇵🇱',awayFlag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿'},
+
+  {id:'g25',round:'Fase de Grupos',group:'Grupo E',date:'2026-06-13',home:'Portugal',away:'Arábia Saudita',homeFlag:'🇵🇹',awayFlag:'🇸🇦'},
+  {id:'g26',round:'Fase de Grupos',group:'Grupo E',date:'2026-06-13',home:'EUA',away:'Camarões',homeFlag:'🇺🇸',awayFlag:'🇨🇲'},
+  {id:'g27',round:'Fase de Grupos',group:'Grupo E',date:'2026-06-17',home:'Portugal',away:'EUA',homeFlag:'🇵🇹',awayFlag:'🇺🇸'},
+  {id:'g28',round:'Fase de Grupos',group:'Grupo E',date:'2026-06-17',home:'Arábia Saudita',away:'Camarões',homeFlag:'🇸🇦',awayFlag:'🇨🇲'},
+  {id:'g29',round:'Fase de Grupos',group:'Grupo E',date:'2026-06-21',home:'Portugal',away:'Camarões',homeFlag:'🇵🇹',awayFlag:'🇨🇲'},
+  {id:'g30',round:'Fase de Grupos',group:'Grupo E',date:'2026-06-21',home:'EUA',away:'Arábia Saudita',homeFlag:'🇺🇸',awayFlag:'🇸🇦'},
+
+  {id:'g31',round:'Fase de Grupos',group:'Grupo F',date:'2026-06-14',home:'Itália',away:'Albânia',homeFlag:'🇮🇹',awayFlag:'🇦🇱'},
+  {id:'g32',round:'Fase de Grupos',group:'Grupo F',date:'2026-06-14',home:'Holanda',away:'Japão',homeFlag:'🇳🇱',awayFlag:'🇯🇵'},
+  {id:'g33',round:'Fase de Grupos',group:'Grupo F',date:'2026-06-18',home:'Itália',away:'Holanda',homeFlag:'🇮🇹',awayFlag:'🇳🇱'},
+  {id:'g34',round:'Fase de Grupos',group:'Grupo F',date:'2026-06-18',home:'Albânia',away:'Japão',homeFlag:'🇦🇱',awayFlag:'🇯🇵'},
+  {id:'g35',round:'Fase de Grupos',group:'Grupo F',date:'2026-06-22',home:'Itália',away:'Japão',homeFlag:'🇮🇹',awayFlag:'🇯🇵'},
+  {id:'g36',round:'Fase de Grupos',group:'Grupo F',date:'2026-06-22',home:'Albânia',away:'Holanda',homeFlag:'🇦🇱',awayFlag:'🇳🇱'},
+
+  {id:'g37',round:'Fase de Grupos',group:'Grupo G',date:'2026-06-14',home:'Uruguai',away:'Iraque',homeFlag:'🇺🇾',awayFlag:'🇮🇶'},
+  {id:'g38',round:'Fase de Grupos',group:'Grupo G',date:'2026-06-14',home:'Colômbia',away:'Senegal',homeFlag:'🇨🇴',awayFlag:'🇸🇳'},
+  {id:'g39',round:'Fase de Grupos',group:'Grupo G',date:'2026-06-18',home:'Uruguai',away:'Colômbia',homeFlag:'🇺🇾',awayFlag:'🇨🇴'},
+  {id:'g40',round:'Fase de Grupos',group:'Grupo G',date:'2026-06-18',home:'Iraque',away:'Senegal',homeFlag:'🇮🇶',awayFlag:'🇸🇳'},
+  {id:'g41',round:'Fase de Grupos',group:'Grupo G',date:'2026-06-22',home:'Uruguai',away:'Senegal',homeFlag:'🇺🇾',awayFlag:'🇸🇳'},
+  {id:'g42',round:'Fase de Grupos',group:'Grupo G',date:'2026-06-22',home:'Colômbia',away:'Iraque',homeFlag:'🇨🇴',awayFlag:'🇮🇶'},
+
+  {id:'g43',round:'Fase de Grupos',group:'Grupo H',date:'2026-06-15',home:'Bélgica',away:'Cazaquistão',homeFlag:'🇧🇪',awayFlag:'🇰🇿'},
+  {id:'g44',round:'Fase de Grupos',group:'Grupo H',date:'2026-06-15',home:'Austrália',away:'Suíça',homeFlag:'🇦🇺',awayFlag:'🇨🇭'},
+  {id:'g45',round:'Fase de Grupos',group:'Grupo H',date:'2026-06-19',home:'Bélgica',away:'Austrália',homeFlag:'🇧🇪',awayFlag:'🇦🇺'},
+  {id:'g46',round:'Fase de Grupos',group:'Grupo H',date:'2026-06-19',home:'Cazaquistão',away:'Suíça',homeFlag:'🇰🇿',awayFlag:'🇨🇭'},
+  {id:'g47',round:'Fase de Grupos',group:'Grupo H',date:'2026-06-23',home:'Bélgica',away:'Suíça',homeFlag:'🇧🇪',awayFlag:'🇨🇭'},
+  {id:'g48',round:'Fase de Grupos',group:'Grupo H',date:'2026-06-23',home:'Austrália',away:'Cazaquistão',homeFlag:'🇦🇺',awayFlag:'🇰🇿'},
+
+  // Oitavas (estrutura, times TBD)
+  {id:'o01',round:'Oitavas de Final',group:'Mata-mata',date:'2026-07-05',home:'TBD',away:'TBD',homeFlag:'🏳️',awayFlag:'🏳️'},
+  {id:'o02',round:'Oitavas de Final',group:'Mata-mata',date:'2026-07-06',home:'TBD',away:'TBD',homeFlag:'🏳️',awayFlag:'🏳️'},
+  {id:'o03',round:'Oitavas de Final',group:'Mata-mata',date:'2026-07-07',home:'TBD',away:'TBD',homeFlag:'🏳️',awayFlag:'🏳️'},
+  {id:'o04',round:'Oitavas de Final',group:'Mata-mata',date:'2026-07-08',home:'TBD',away:'TBD',homeFlag:'🏳️',awayFlag:'🏳️'},
+  // Quartas
+  {id:'q01',round:'Quartas de Final',group:'Mata-mata',date:'2026-07-13',home:'TBD',away:'TBD',homeFlag:'🏳️',awayFlag:'🏳️'},
+  {id:'q02',round:'Quartas de Final',group:'Mata-mata',date:'2026-07-14',home:'TBD',away:'TBD',homeFlag:'🏳️',awayFlag:'🏳️'},
+  // Semis
+  {id:'s01',round:'Semifinais',group:'Mata-mata',date:'2026-07-18',home:'TBD',away:'TBD',homeFlag:'🏳️',awayFlag:'🏳️'},
+  {id:'s02',round:'Semifinais',group:'Mata-mata',date:'2026-07-19',home:'TBD',away:'TBD',homeFlag:'🏳️',awayFlag:'🏳️'},
+  // Final
+  {id:'f01',round:'Final 🏆',group:'Mata-mata',date:'2026-07-26',home:'TBD',away:'TBD',homeFlag:'🏳️',awayFlag:'🏳️'},
+];
+
+// ═══════════════════════════════════════════════════
+// SCORING
+// ═══════════════════════════════════════════════════
+function calcPoints(guess, result) {
+  if (!guess || result.home === null || result.away === null) return null;
+  const gh = parseInt(guess.home), ga = parseInt(guess.away);
+  const rh = parseInt(result.home), ra = parseInt(result.away);
+  if (isNaN(gh)||isNaN(ga)||isNaN(rh)||isNaN(ra)) return null;
+  if (gh===rh && ga===ra) return 3; // exact
+  const gWin = gh>ga ? 1 : gh<ga ? -1 : 0;
+  const rWin = rh>ra ? 1 : rh<ra ? -1 : 0;
+  if (gWin===rWin) return 1; // correct result
+  return 0;
+}
+
+function getOutcome(h,a) {
+  if(h>a) return 'home'; if(h<a) return 'away'; return 'draw';
+}
+
+function computeRanking() {
+  const ranking = {};
+  for (const name of db.participants) {
+    ranking[name] = {name, pts:0, exact:0, result:0, miss:0, played:0};
+  }
+  const results = db.results || {};
+  const matches = MATCHES_STATIC;
+
+  for (const m of matches) {
+    const r = results[m.id];
+    if (!r || r.home==='' || r.away==='' || r.home===null || r.away===null) continue;
+    const rh = parseInt(r.home), ra = parseInt(r.away);
+    if (isNaN(rh)||isNaN(ra)) continue;
+
+    for (const name of db.participants) {
+      const p = (db.palpites[name]||{})[m.id];
+      if (!p || p.home==='' || p.away==='') continue;
+      const pts = calcPoints(p, r);
+      if (pts===null) continue;
+      if (!ranking[name]) ranking[name]={name,pts:0,exact:0,result:0,miss:0,played:0};
+      ranking[name].pts += pts;
+      ranking[name].played++;
+      if(pts===3) ranking[name].exact++;
+      else if(pts===1) ranking[name].result++;
+      else ranking[name].miss++;
+    }
+  }
+  return Object.values(ranking).sort((a,b)=>b.pts-a.pts||b.exact-a.exact);
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER RANKING
+// ═══════════════════════════════════════════════════
+function renderRanking() {
+  const ranked = computeRanking();
+  const resultsCount = Object.values(db.results||{}).filter(r=>r.home!==null&&r.home!=='').length;
+  const totalMatches = MATCHES_STATIC.length;
+
+  // hero stats
+  const heroEl = document.getElementById('hero-stats');
+  heroEl.innerHTML = `
+    <div class="stat-box"><div class="stat-num">${db.participants.length}</div><div class="stat-label">Participantes</div></div>
+    <div class="stat-box"><div class="stat-num">${resultsCount}</div><div class="stat-label">Jogos Apurados</div></div>
+    <div class="stat-box"><div class="stat-num">${totalMatches}</div><div class="stat-label">Total de Jogos</div></div>
+    <div class="stat-box"><div class="stat-num">${ranked[0]?.pts||0}</div><div class="stat-label">Maior Pontuação</div></div>
+  `;
+
+  // podium
+  const podiumEl = document.getElementById('podium-area');
+  if (ranked.length >= 2 && resultsCount > 0) {
+    const top3 = ranked.slice(0,3);
+    const order = top3.length>=3 ? [top3[1],top3[0],top3[2]] : top3.length===2 ? [top3[1],top3[0]] : [top3[0]];
+    const cls = top3.length>=3 ? ['p2','p1','p3'] : top3.length===2 ? ['p2','p1'] : ['p1'];
+    const labels = ['2°','1°','3°'];
+    podiumEl.innerHTML = `<div class="podium">${
+      order.map((p,i)=>{
+        const li = cls[i];
+        const label = li==='p1'?'1°':li==='p2'?'2°':'3°';
+        return `<div class="podium-place ${li}">
+          <div class="podium-name">${p.name}</div>
+          <div class="podium-pts">${p.pts} pts</div>
+          <div class="podium-block">${label}</div>
+        </div>`;
+      }).join('')
+    }</div>`;
+  } else {
+    podiumEl.innerHTML = '';
+  }
+
+  // table
+  const wrap = document.getElementById('ranking-table-wrap');
+  if (!ranked.length) {
+    wrap.innerHTML = '<div class="empty"><div class="empty-icon">⚽</div><div class="empty-text">Cadastre participantes e palpites para ver o ranking!</div></div>';
+    return;
+  }
+
+  const rows = ranked.map((p,i)=>{
+    const pos = i+1;
+    const cls = pos===1?'leader-row':'';
+    const posCls = pos===1?'rank-1':pos===2?'rank-2':pos===3?'rank-3':'';
+    const icon = pos===1?'👑':pos===2?'🥈':pos===3?'🥉':'';
+    const pct = p.played>0 ? Math.round((p.exact+p.result)/p.played*100) : 0;
+    return `<tr class="${cls}">
+      <td><span class="rank-pos ${posCls}">${icon||pos}</span></td>
+      <td><div class="rank-name">${p.name}</div><div class="rank-detail">${p.played} jogos apurados</div></td>
+      <td><span class="badge badge-exact">${p.exact} exatos</span></td>
+      <td><span class="badge badge-result">${p.result} certos</span></td>
+      <td>
+        <div class="rank-pts">${p.pts}</div>
+        <div class="rank-detail" style="text-align:right">pts</div>
+      </td>
+    </tr>`;
+  }).join('');
+
+  wrap.innerHTML = `<table class="ranking-table">
+    <thead><tr>
+      <th>#</th><th>Nome</th><th>Exatos</th><th>Resultado</th><th style="text-align:right">Pontos</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER PALPITES TAB
+// ═══════════════════════════════════════════════════
+let selectedParticipant = null;
+
+function renderPalpiteParticipantSelector() {
+  const el = document.getElementById('palpite-participant-selector');
+  if (!db.participants.length) {
+    el.innerHTML = '<div class="empty" style="padding:16px;width:100%"><div class="empty-text" style="font-size:13px">Nenhum participante. Vá em 👥 Participantes primeiro.</div></div>';
+    return;
+  }
+  el.innerHTML = db.participants.map(p=>`
+    <button class="p-btn ${selectedParticipant===p?'active':''}" onclick="selectPalpiteParticipant('${p}')">${p}</button>
+  `).join('');
+}
+
+function selectPalpiteParticipant(name) {
+  selectedParticipant = name;
+  renderPalpiteParticipantSelector();
+  renderPalpiteMatches();
+}
+
+function renderPalpiteMatches() {
+  const wrap = document.getElementById('palpite-matches-wrap');
+  const saveWrap = document.getElementById('palpite-save-wrap');
+  if (!selectedParticipant) {
+    wrap.innerHTML = '<div class="empty"><div class="empty-icon">👆</div><div class="empty-text">Selecione um participante acima.</div></div>';
+    saveWrap.style.display='none';
+    return;
+  }
+  saveWrap.style.display='flex';
+  const guesses = db.palpites[selectedParticipant]||{};
+
+  // group by round
+  const byRound = {};
+  for (const m of MATCHES_STATIC) {
+    if(!byRound[m.round]) byRound[m.round]=[];
+    byRound[m.round].push(m);
+  }
+
+  let html = '';
+  for (const [round, matches] of Object.entries(byRound)) {
+    html += `<div class="match-group-label">${round}</div>`;
+    for (const m of matches) {
+      const g = guesses[m.id]||{home:'',away:''};
+      const hasResult = db.results[m.id];
+      const pts = hasResult ? calcPoints(g, db.results[m.id]) : null;
+      let ptsBadge = '';
+      if(pts===3) ptsBadge=`<span class="badge badge-exact">+3</span>`;
+      else if(pts===1) ptsBadge=`<span class="badge badge-result">+1</span>`;
+      else if(pts===0) ptsBadge=`<span class="badge badge-miss">0</span>`;
+
+      html += `<div class="match-card">
+        <div class="match-header">
+          <span>${m.group} · ${formatDate(m.date)}</span>
+          ${ptsBadge}
+        </div>
+        <div class="match-teams">
+          <div class="team-name team-left">${m.homeFlag} ${m.home}</div>
+          <input type="number" min="0" max="99" class="result-score-in" id="p_${m.id}_h" value="${g.home}" placeholder="0" ${m.home==='TBD'?'disabled':''}>
+          <div class="result-vs">×</div>
+          <input type="number" min="0" max="99" class="result-score-in" id="p_${m.id}_a" value="${g.away}" placeholder="0" ${m.away==='TBD'?'disabled':''}>
+          <div class="team-name team-right">${m.away} ${m.awayFlag}</div>
+        </div>
+        ${hasResult?`<div style="font-size:11px;color:var(--grey);margin-top:8px;text-align:center">Resultado: ${hasResult.home}×${hasResult.away}</div>`:''}
+      </div>`;
+    }
+  }
+
+  const total = MATCHES_STATIC.filter(m=>m.home!=='TBD').length;
+  const filled = MATCHES_STATIC.filter(m=>{const g=guesses[m.id];return g&&g.home!==''&&g.away!=='';}).length;
+  document.getElementById('palpite-progress-label').textContent = `${filled}/${total} jogos preenchidos`;
+
+  wrap.innerHTML = html;
+}
+
+function savePalpites() {
+  if (!selectedParticipant) return;
+  if (!db.palpites[selectedParticipant]) db.palpites[selectedParticipant]={};
+  for (const m of MATCHES_STATIC) {
+    const h = document.getElementById(`p_${m.id}_h`);
+    const a = document.getElementById(`p_${m.id}_a`);
+    if(h&&a) {
+      db.palpites[selectedParticipant][m.id] = {home: h.value, away: a.value};
+    }
+  }
+  saveDB(db);
+  toast('✅ Palpites salvos!');
+  renderPalpiteMatches();
+  renderRanking();
+  renderPalpitesSummary();
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER RESULTADOS TAB
+// ═══════════════════════════════════════════════════
+function renderResultados() {
+  const wrap = document.getElementById('results-matches-wrap');
+  const byRound = {};
+  for (const m of MATCHES_STATIC) {
+    if(!byRound[m.round]) byRound[m.round]=[];
+    byRound[m.round].push(m);
+  }
+
+  let html = '';
+  for (const [round, matches] of Object.entries(byRound)) {
+    html += `<div class="match-group-label">${round}</div>`;
+    for (const m of matches) {
+      const r = db.results[m.id]||{home:'',away:''};
+      const locked = r.locked;
+
+      html += `<div class="match-card">
+        <div class="match-header">
+          <span>${m.homeFlag} ${m.home} × ${m.away} ${m.awayFlag}</span>
+          <span style="color:var(--grey);font-size:10px">${formatDate(m.date)}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <input type="number" min="0" max="99" class="result-score-in" id="r_${m.id}_h"
+            value="${r.home}" placeholder="–" ${locked?'disabled':''} ${m.home==='TBD'?'disabled':''}>
+          <div class="result-vs">×</div>
+          <input type="number" min="0" max="99" class="result-score-in" id="r_${m.id}_a"
+            value="${r.away}" placeholder="–" ${locked?'disabled':''} ${m.away==='TBD'?'disabled':''}>
+          <div style="margin-left:auto;display:flex;gap:8px">
+            ${locked
+              ? `<button class="btn btn-outline btn-sm" onclick="unlockResult('${m.id}')">✏️ Editar</button>`
+              : `<button class="btn btn-green btn-sm" onclick="saveResult('${m.id}')">✔ Confirmar</button>`
+            }
+          </div>
+        </div>
+        ${locked?`<div style="font-size:11px;color:var(--green-light);margin-top:6px">✔ Resultado confirmado — ${r.home}×${r.away}</div>`:''}
+      </div>`;
+    }
+  }
+  wrap.innerHTML = html;
+}
+
+function saveResult(matchId) {
+  const h = document.getElementById(`r_${matchId}_h`);
+  const a = document.getElementById(`r_${matchId}_a`);
+  if (!h||!a||h.value===''||a.value==='') { toast('⚠️ Preencha os dois placares!','error'); return; }
+  db.results[matchId] = {home: h.value, away: a.value, locked: true};
+  saveDB(db);
+  toast('⚽ Resultado confirmado!');
+  renderResultados();
+  renderRanking();
+}
+
+function unlockResult(matchId) {
+  if (db.results[matchId]) db.results[matchId].locked = false;
+  saveDB(db);
+  renderResultados();
+}
+
+// ═══════════════════════════════════════════════════
+// API — openfootball worldcup.json (semi-automático)
+// ═══════════════════════════════════════════════════
+async function fetchAPIResults() {
+  const dot = document.getElementById('api-dot');
+  const txt = document.getElementById('api-text');
+  dot.className='dot loading';
+  txt.textContent='Buscando resultados na API...';
+
+  try {
+    const res = await fetch('https://raw.githubusercontent.com/openfootball/worldcup.json/master/2026/worldcup.json');
+    if(!res.ok) throw new Error('API indisponível');
+    const data = await res.json();
+
+    let found=0, updated=0;
+    const nameMap = buildNameMap();
+
+    for (const match of (data.matches||[])) {
+      if (!match.score?.ft) continue;
+      const [rh, ra] = match.score.ft;
+      const key = findMatchKey(match.team1, match.team2, match.date, nameMap);
+      if (key && !db.results[key]?.locked) {
+        db.results[key] = {home: String(rh), away: String(ra), locked: false, fromAPI: true};
+        updated++;
+      }
+      found++;
+    }
+
+    saveDB(db);
+    dot.className='dot ok';
+    txt.textContent=`API conectada · ${found} jogos encontrados · ${updated} resultados importados (aguardando confirmação)`;
+    renderResultados();
+    renderRanking();
+    if(updated>0) toast(`🔄 ${updated} resultados importados! Confirme abaixo.`);
+    else toast('ℹ️ Nenhum resultado novo encontrado.');
+  } catch(e) {
+    dot.className='dot';
+    dot.style.background='var(--red)';
+    txt.textContent='API indisponível — insira resultados manualmente';
+    toast('⚠️ Não foi possível conectar à API','error');
+  }
+}
+
+function buildNameMap() {
+  // map english names to our portuguese names
+  return {
+    'Mexico':'México','South Africa':'África do Sul','South Korea':'Coreia do Sul',
+    'Czech Republic':'República Checa','Spain':'Espanha','Morocco':'Marrocos',
+    'Brazil':'Brasil','Croatia':'Croácia','Argentina':'Argentina','Peru':'Peru',
+    'Germany':'Alemanha','Ecuador':'Equador','France':'França','Poland':'Polônia',
+    'England':'Inglaterra','Serbia':'Sérvia','Portugal':'Portugal',
+    'Saudi Arabia':'Arábia Saudita','USA':'EUA','Cameroon':'Camarões',
+    'Italy':'Itália','Albania':'Albânia','Netherlands':'Holanda','Japan':'Japão',
+    'Uruguay':'Uruguai','Iraq':'Iraque','Colombia':'Colômbia','Senegal':'Senegal',
+    'Belgium':'Bélgica','Kazakhstan':'Cazaquistão','Australia':'Austrália','Switzerland':'Suíça',
+    'Korea Republic':'Coreia do Sul','United States':'EUA',
+  };
+}
+
+function findMatchKey(team1, team2, date, nameMap) {
+  const t1 = nameMap[team1]||team1;
+  const t2 = nameMap[team2]||team2;
+  return MATCHES_STATIC.find(m=>
+    m.date===date && (
+      (m.home===t1&&m.away===t2)||(m.home===t2&&m.away===t1)
+    )
+  )?.id || null;
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER JOGOS
+// ═══════════════════════════════════════════════════
+function renderJogos() {
+  const byRound = {};
+  for (const m of MATCHES_STATIC) {
+    if(!byRound[m.round]) byRound[m.round]=[];
+    byRound[m.round].push(m);
+  }
+  let html='';
+  for (const [round, matches] of Object.entries(byRound)) {
+    html+=`<div class="match-group-label">${round}</div>`;
+    for(const m of matches){
+      const r=db.results[m.id];
+      html+=`<div class="match-card">
+        <div class="match-header">
+          <span>${m.group} · ${formatDate(m.date)}</span>
+          ${r&&r.home!==''?`<span class="badge badge-exact">Apurado</span>`:'<span style="font-size:10px;color:var(--grey)">Aguardando</span>'}
+        </div>
+        <div class="match-teams">
+          <div class="team-name team-left">${m.homeFlag} ${m.home}</div>
+          <div class="confirmed-score">${r&&r.home!==''?r.home:'-'}</div>
+          <div class="result-vs">×</div>
+          <div class="confirmed-score">${r&&r.away!==''?r.away:'-'}</div>
+          <div class="team-name team-right">${m.away} ${m.awayFlag}</div>
+        </div>
+      </div>`;
+    }
+  }
+  document.getElementById('jogos-list').innerHTML=html;
+}
+
+function refreshMatches() { renderJogos(); toast('✅ Calendário atualizado!'); }
+
+// ═══════════════════════════════════════════════════
+// PARTICIPANTS
+// ═══════════════════════════════════════════════════
+function addParticipant() {
+  const input = document.getElementById('new-participant-name');
+  const name = input.value.trim();
+  if (!name) { toast('⚠️ Digite um nome!','error'); return; }
+  if (db.participants.includes(name)) { toast('⚠️ Nome já cadastrado!','error'); return; }
+  db.participants.push(name);
+  saveDB(db);
+  input.value='';
+  renderParticipants();
+  renderPalpiteParticipantSelector();
+  renderRanking();
+  toast(`✅ ${name} adicionado!`);
+}
+
+function removeParticipant(name) {
+  if (!confirm(`Remover ${name} e todos os seus palpites?`)) return;
+  db.participants=db.participants.filter(p=>p!==name);
+  delete db.palpites[name];
+  saveDB(db);
+  if(selectedParticipant===name) selectedParticipant=null;
+  renderParticipants();
+  renderPalpiteParticipantSelector();
+  renderRanking();
+  toast(`🗑️ ${name} removido.`);
+}
+
+function renderParticipants() {
+  const el = document.getElementById('participant-chips');
+  if(!db.participants.length){
+    el.innerHTML='<div style="font-size:13px;color:var(--grey)">Nenhum ainda.</div>';
+    return;
+  }
+  el.innerHTML=db.participants.map(p=>`
+    <div class="participant-chip">
+      ${p}
+      <span class="chip-remove" onclick="removeParticipant('${p}')" title="Remover">×</span>
+    </div>
+  `).join('');
+}
+
+function renderPalpitesSummary() {
+  const el=document.getElementById('palpites-summary');
+  if(!db.participants.length){
+    el.innerHTML='<div class="empty" style="padding:16px"><div class="empty-text">Nenhum participante.</div></div>';
+    return;
+  }
+  const total=MATCHES_STATIC.filter(m=>m.home!=='TBD').length;
+  const rows=db.participants.map(p=>{
+    const g=db.palpites[p]||{};
+    const filled=MATCHES_STATIC.filter(m=>{const gp=g[m.id];return gp&&gp.home!==''&&gp.away!=='';}).length;
+    const pct=Math.round(filled/total*100);
+    return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--card-border)">
+      <div style="flex:1;font-weight:600;font-size:14px">${p}</div>
+      <div style="font-size:12px;color:var(--grey)">${filled}/${total}</div>
+      <div style="width:120px">
+        <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+      </div>
+      <div style="font-size:12px;color:var(--gold);width:36px;text-align:right">${pct}%</div>
+    </div>`;
+  }).join('');
+  el.innerHTML=rows;
+}
+
+function resetAll() {
+  if(!confirm('⚠️ Apagar TODOS os dados? Esta ação não pode ser desfeita!')) return;
+  db=defaultDB();
+  saveDB(db);
+  selectedParticipant=null;
+  render();
+  toast('🗑️ Dados apagados.','error');
+}
+
+// ═══════════════════════════════════════════════════
+// UI UTILS
+// ═══════════════════════════════════════════════════
+function formatDate(d) {
+  if(!d) return '';
+  const [y,m,day]=d.split('-');
+  const months=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  return `${day} ${months[parseInt(m)-1]}`;
+}
+
+let toastTimer;
+function toast(msg, type='ok') {
+  const el=document.getElementById('toast');
+  el.textContent=msg;
+  el.className='show'+(type==='error'?' error':'');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.className='',3000);
+}
+
+function toggleCollapsible(header) {
+  const body=header.nextElementSibling;
+  const chev=header.querySelector('.chevron');
+  body.classList.toggle('open');
+  chev.classList.toggle('open');
+}
+
+// ═══════════════════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════════════════
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+    if(btn.dataset.tab==='palpites') { renderPalpiteParticipantSelector(); renderPalpiteMatches(); }
+    if(btn.dataset.tab==='resultados') { renderResultados(); checkAPIStatus(); }
+    if(btn.dataset.tab==='jogos') renderJogos();
+    if(btn.dataset.tab==='participantes') { renderParticipants(); renderPalpitesSummary(); }
+    if(btn.dataset.tab==='ranking') renderRanking();
+  });
+});
+
+// Enter key for add participant
+document.getElementById('new-participant-name').addEventListener('keydown',e=>{
+  if(e.key==='Enter') addParticipant();
+});
+
+// ═══════════════════════════════════════════════════
+// API STATUS CHECK (on resultados tab open)
+// ═══════════════════════════════════════════════════
+function checkAPIStatus() {
+  const dot=document.getElementById('api-dot');
+  const txt=document.getElementById('api-text');
+  dot.className='dot loading';
+  txt.textContent='API: github.com/openfootball/worldcup.json · Clique em "Buscar da API" para importar resultados automaticamente';
+  dot.className='dot ok';
+}
+
+// ═══════════════════════════════════════════════════
+// INITIAL RENDER
+// ═══════════════════════════════════════════════════
+function render() {
+  renderRanking();
+  renderParticipants();
+  renderPalpitesSummary();
+  renderJogos();
+}
+
+render();
+</script>
+</body>
+</html>
